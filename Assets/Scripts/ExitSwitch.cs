@@ -9,6 +9,7 @@ public class ExitSwitch : MonoBehaviour
     public Door door;                      // the door this switch opens
     public Renderer switchRenderer;        // the switch's mesh, to change its colour
     public Color activatedColor = Color.green;
+    public Material activatedMaterial;     // optional: a plain material to swap in when activated
 
     bool activated;
 
@@ -20,7 +21,11 @@ public class ExitSwitch : MonoBehaviour
         {
             activated = true;
             door.Open();
-            if (switchRenderer != null) switchRenderer.material.color = activatedColor;
+            if (switchRenderer != null)
+            {
+                if (activatedMaterial != null) switchRenderer.material = activatedMaterial; // swap the whole material
+                else switchRenderer.material.color = activatedColor;                        // or just tint it
+            }
             UIManager.Instance.ShowMessage("The exit is open!", 2f);
         }
         else
