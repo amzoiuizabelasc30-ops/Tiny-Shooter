@@ -16,6 +16,7 @@ public class UIManager : MonoBehaviour
     public Slider playerHealthBar;
     public TMP_Text healthText;
     public TMP_Text coinsText;
+    public TMP_Text scoreText;   // top-right corner: the total score
     public TMP_Text messageText;
 
     [Header("End screen")]
@@ -46,7 +47,8 @@ public class UIManager : MonoBehaviour
 
         // Coins and score
         GameManager gm = GameManager.Instance;
-        coinsText.text = "Coins: " + gm.CoinsThisLevel + " / " + gm.coinsToUnlockExit + "    Score: " + gm.TotalScore;
+        coinsText.text = "Coins: " + gm.CoinsThisLevel + " / " + gm.coinsToUnlockExit;
+        if (scoreText != null) scoreText.text = "Score: " + gm.TotalScore;
 
         // Hide the message when its time is up.
         // unscaledTime keeps counting even when the game is paused (Time.timeScale = 0).
