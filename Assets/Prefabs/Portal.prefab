@@ -2436,5 +2436,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefab: {fileID: 5304141048964254603, guid: b251802895d40c04b92df537b2098f87, type: 3}
   spawnPoint: {fileID: 3551168915616157138}
-  spawnInterval: 5
-  maxAlive: 4
+  spawnInterval: 6
+  maxAlive: 3
