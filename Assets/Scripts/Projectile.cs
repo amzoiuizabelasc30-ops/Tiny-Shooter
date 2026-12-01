@@ -1,8 +1,7 @@
 using UnityEngine;
 
-// Projectile: used by BOTH the player's and the enemies' bullets (two prefabs, same script,
-// different speed/damage/colour). It flies forward, damages whatever it hits that has Health,
-// and destroys itself when it hits something or after a few seconds.
+// Projectile: used by BOTH the player's and the enemies' bullets (two prefabs, same script, different speed/damage/colour).
+// It flies forward, damages whatever it hits that has Health, and destroys itself when it hits something or after a few seconds.
 // Needs: a Collider with "Is Trigger" ticked + a Rigidbody with "Is Kinematic" ticked.
 public class Projectile : MonoBehaviour
 {

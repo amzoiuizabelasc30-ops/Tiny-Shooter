@@ -89,7 +89,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // Hook this to a "Play again" button on the end screen (optional).
+    // Hooked to the "Play again" button on the end screen.
     public void RestartGame()
     {
         SceneManager.LoadScene(0); // scene 0 in Build Settings = Level 1

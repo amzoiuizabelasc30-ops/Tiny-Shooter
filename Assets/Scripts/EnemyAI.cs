@@ -91,13 +91,13 @@ public class EnemyAI : MonoBehaviour
 
     void Shoot()
     {
-        // Aim straight at the player (in 3D, so it also works if the player is higher or lower).
+        // Aim straight at the player
         Quaternion aim = Quaternion.LookRotation(player.position - firePoint.position);
         GameObject bullet = Instantiate(projectilePrefab, firePoint.position, aim);
         bullet.GetComponent<Projectile>().ownerTag = gameObject.tag; // "Enemy"
     }
 
-    // Draws the two ranges in the Scene view when the enemy is selected (just a visual helper).
+    // Draws the two ranges in the Scene view when the enemy is selected
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;

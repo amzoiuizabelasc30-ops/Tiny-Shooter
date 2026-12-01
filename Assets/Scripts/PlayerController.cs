@@ -1,12 +1,14 @@
 using UnityEngine;
-using UnityEngine.InputSystem; // the new Input System (as in class)
+using UnityEngine.InputSystem; // the new Input System
 
-// PlayerController: moves the player with WASD, jumps with SPACE,
-// turns the player to face the mouse, and kills the player if they fall off the level.
+// PlayerController:
+// - moves the player with WASD.
+// - jumps with SPACE.
+// - turns the player to face the mouse.
+// - kills the player if they fall off the level.
 //
-// Input works like in the lectures: the Player has a "Player Input" component
-// (Actions = InputSystem_Actions, Behavior = Send Messages). Unity then calls
-// OnMove / OnJump / OnMouseMove on this script whenever those actions happen.
+// Input: the Player has a "Player Input" component (Actions = InputSystem_Actions, Behavior = Send Messages).
+// Unity then calls OnMove/OnJump/OnMouseMove on this script whenever those actions happen.
 //
 // Movement uses a CharacterController (Unity's built-in component for walking characters).
 [RequireComponent(typeof(CharacterController))]
@@ -52,7 +54,7 @@ public class PlayerController : MonoBehaviour
         if (value.isPressed) jumpPressed = true;
     }
 
-    // Action "MouseMove" (Value, Vector2, bound to Mouse > Position) - we add it ourselves, like in class.
+    // Action "MouseMove" (Value, Vector2, bound to Mouse > Position).
     public void OnMouseMove(InputValue value)
     {
         mouseScreenPos = value.Get<Vector2>();

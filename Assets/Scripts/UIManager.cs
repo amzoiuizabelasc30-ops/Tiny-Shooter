@@ -1,13 +1,12 @@
-using TMPro;          // TextMeshPro text
+using TMPro; // TextMeshPro text
 using UnityEngine;
 using UnityEngine.UI; // Slider
 
 // UIManager: updates the screen UI every frame:
-//   - the player's HP (bar + text)
-//   - coins collected / coins needed, and the total score
-//   - short messages ("You died!", "Collect 3 more coins", ...)
-//   - the end screen with the congratulations message
-// (The enemies' HP bars are handled by EnemyHealthBar.cs, one per enemy.)
+// - the player's HP (bar + text).
+// - coins collected/needed, and the total score.
+// - short messages.
+// - the end screen with the congratulations message.
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance;
@@ -16,7 +15,7 @@ public class UIManager : MonoBehaviour
     public Slider playerHealthBar;
     public TMP_Text healthText;
     public TMP_Text coinsText;
-    public TMP_Text scoreText;   // top-right corner: the total score
+    public TMP_Text scoreText;
     public TMP_Text messageText;
 
     [Header("End screen")]
@@ -35,7 +34,7 @@ public class UIManager : MonoBehaviour
     {
         playerHealth = GameObject.FindGameObjectWithTag("Player").GetComponent<Health>();
         playerHealthBar.maxValue = playerHealth.maxHealth;
-        endPanel.SetActive(false);
+        endPanel.SetActive(false); // hides the end panel
         messageText.text = "";
     }
 
@@ -50,8 +49,8 @@ public class UIManager : MonoBehaviour
         coinsText.text = "Coins: " + gm.CoinsThisLevel + " / " + gm.coinsToUnlockExit;
         if (scoreText != null) scoreText.text = "Score: " + gm.TotalScore;
 
-        // Hide the message when its time is up.
-        // unscaledTime keeps counting even when the game is paused (Time.timeScale = 0).
+        // Hide the message when its time is up
+        // unscaledTime keeps counting even when the game is paused (Time.timeScale = 0)
         if (messageText.text != "" && Time.unscaledTime > messageHideTime)
             messageText.text = "";
     }

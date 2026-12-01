@@ -2,11 +2,10 @@ using UnityEngine;
 using UnityEngine.InputSystem; // the new Input System (as in class)
 
 // PlayerShooting: holding the LEFT mouse button fires projectiles at a limited fire rate.
-// If the mouse is over an enemy, the shot is aimed straight at it (works even if the
-// enemy is on a higher/lower platform). Otherwise the shot goes straight ahead.
+// If the mouse is over an enemy, the shot is aimed straight at it.
+// Otherwise the shot goes straight ahead.
 //
-// Player Input sends its messages to EVERY script on the Player, so this script
-// receives OnAttack and OnMouseMove too.
+// Player Input sends its messages to EVERY script on the Player => this script receives OnAttack and OnMouseMove too.
 public class PlayerShooting : MonoBehaviour
 {
     public GameObject projectilePrefab; // drag the PlayerProjectile prefab here
@@ -47,7 +46,7 @@ public class PlayerShooting : MonoBehaviour
         }
     }
 
-    // creates bullet
+    // Creates the bullet.
     void Shoot()
     {
         // Default direction: wherever the player is facing (the player already faces the mouse).
