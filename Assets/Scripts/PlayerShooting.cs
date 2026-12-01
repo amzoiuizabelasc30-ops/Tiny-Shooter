@@ -10,12 +10,12 @@ using UnityEngine.InputSystem; // the new Input System (as in class)
 public class PlayerShooting : MonoBehaviour
 {
     public GameObject projectilePrefab; // drag the PlayerProjectile prefab here
-    public Transform firePoint;         // empty child object in front of the player
-    public float fireRate = 4f;         // shots per second
+    public Transform firePoint; // empty child object in front of the player
+    public float fireRate = 4f; // shots per second
 
     Camera cam;
-    float nextFireTime;     // the time (in seconds since the game started) when we may shoot again
-    bool isAttacking;       // true while the left mouse button is held down
+    float nextFireTime; // the time (in seconds since the game started) when we may shoot again
+    bool isAttacking; // true while the left mouse button is held down
     Vector2 mouseScreenPos; // mouse position on the screen (pixels)
 
     void Start()
@@ -36,16 +36,18 @@ public class PlayerShooting : MonoBehaviour
         mouseScreenPos = value.Get<Vector2>();
     }
 
+    // the fire-rate timer
     void Update()
     {
         // Time.time = seconds since the game started.
-        if (isAttacking && Time.time >= nextFireTime)
+        if (isAttacking && Time.time >= nextFireTime) // if the button is held and enough time has passed
         {
-            nextFireTime = Time.time + 1f / fireRate; // e.g. fireRate 4 -> wait 0.25 s
+            nextFireTime = Time.time + 1f / fireRate; // "the next shot is allowed 1f / fireRate s from now"
             Shoot();
         }
     }
 
+    // creates bullet
     void Shoot()
     {
         // Default direction: wherever the player is facing (the player already faces the mouse).
@@ -53,9 +55,9 @@ public class PlayerShooting : MonoBehaviour
 
         // Small aim help: if the mouse is over an enemy, aim at its centre (in 3D).
         Ray ray = cam.ScreenPointToRay(mouseScreenPos);
-        if (Physics.Raycast(ray, out RaycastHit hit, 200f, ~0, QueryTriggerInteraction.Ignore))
+        if (Physics.Raycast(ray, out RaycastHit hit, 200f, ~0, QueryTriggerInteraction.Ignore)) // "did it hit something, and what?": ray, what & where, max length, all layers, pass through trigger colliders
         {
-            Health target = hit.collider.GetComponentInParent<Health>();
+            Health target = hit.collider.GetComponentInParent<Health>(); // If that has the tag Enemy, we aim the bullet straight at that enemy
             if (target != null && target.CompareTag("Enemy"))
                 direction = Quaternion.LookRotation(target.transform.position - firePoint.position);
         }

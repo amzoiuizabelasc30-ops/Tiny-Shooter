@@ -3,8 +3,7 @@ using UnityEngine.AI; // needed for NavMeshAgent
 
 // EnemyAI: simple behaviour with 3 states, checked every frame:
 //   1. IDLE   - the player is far away (outside detectionRange): stand still.
-//   2. CHASE  - the player is close: walk towards them using the NavMesh
-//               (the NavMeshAgent finds a path around walls and up ramps/platforms).
+//   2. CHASE  - the player is close: walk towards them using the NavMesh (the NavMeshAgent finds a path around walls and up ramps/platforms).
 //   3. ATTACK - the player is within attackRange AND visible: stop, turn to them, shoot.
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(Health))]
@@ -12,12 +11,12 @@ public class EnemyAI : MonoBehaviour
 {
     [Header("Behaviour")]
     public float detectionRange = 15f; // starts chasing inside this distance
-    public float attackRange = 8f;     // starts shooting inside this distance
+    public float attackRange = 8f; // starts shooting inside this distance
 
     [Header("Shooting")]
     public GameObject projectilePrefab; // drag the EnemyProjectile prefab here
-    public Transform firePoint;         // empty child in front of the enemy
-    public float fireRate = 1f;         // shots per second
+    public Transform firePoint; // empty child in front of the enemy
+    public float fireRate = 1f; // shots per second
 
     NavMeshAgent agent;
     Transform player;

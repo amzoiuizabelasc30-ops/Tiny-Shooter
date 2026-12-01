@@ -18,10 +18,10 @@ public class GameManager : MonoBehaviour
     public static int coinsFromPreviousLevels = 0;
 
     [Header("Level settings")]
-    public bool isFirstLevel = true;        // tick on Level 1, untick on Level 2
-    public int coinsToUnlockExit = 5;       // coins needed before the switch works
+    public bool isFirstLevel = true; // tick on Level 1, untick on Level 2
+    public int coinsToUnlockExit = 5;  // coins needed before the switch works
     public string nextLevelName = "Level2"; // leave EMPTY on the last level
-    public float restartDelay = 1.5f;       // seconds to wait before restarting after death
+    public float restartDelay = 1.5f; // seconds to wait before restarting after death
 
     // "{ get; private set; }" = other scripts can READ it but only this script can CHANGE it.
     public int CoinsThisLevel { get; private set; }
@@ -35,7 +35,7 @@ public class GameManager : MonoBehaviour
 
     void Awake()
     {
-        Instance = this;
+        Instance = this; // this exact GameManager object; stores this GameManager in it, so any other script can reach it by writing GameManager.Instance, without searching the scene
         Time.timeScale = 1f; // un-pause, in case the game was paused on the win screen
 
         // Starting the game from Level 1 always starts with a score of 0.
@@ -48,7 +48,7 @@ public class GameManager : MonoBehaviour
         CoinsThisLevel++;
 
         if (CoinsThisLevel == coinsToUnlockExit)
-            UIManager.Instance.ShowMessage("Enough coins! Find the switch to open the exit.", 3f);
+            UIManager.Instance.ShowMessage("Enough coins! Find the switch to open the exit.", 3f); // for 3 seconds
     }
 
     // Called by Health.cs when the player's HP reaches 0 (enemy shots or falling).

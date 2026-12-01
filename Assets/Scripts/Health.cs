@@ -7,7 +7,7 @@ public class Health : MonoBehaviour
 {
     public int maxHealth = 100;
 
-    // Optional: a particle effect prefab (e.g. an explosion) created when this dies. Leave empty for none.
+    // Optional: a particle effect prefab created when this dies; empty for none.
     public GameObject deathEffectPrefab;
 
     public int CurrentHealth { get; private set; }
@@ -18,19 +18,19 @@ public class Health : MonoBehaviour
         CurrentHealth = maxHealth; // start full
     }
 
-    // Called by Projectile.cs when a bullet hits us.
+    // Called by Projectile.cs when a bullet hits us
     public void TakeDamage(int amount)
     {
         if (IsDead) return; // already dead, ignore extra hits
 
-        // Mathf.Max stops HP from going below 0 (so the UI never shows -10).
+        // Mathf.Max stops HP from going below 0
         CurrentHealth = Mathf.Max(CurrentHealth - amount, 0);
 
         if (CurrentHealth == 0)
             Die();
     }
 
-    // Instant death, used when the player falls off a cliff.
+    // Instant death: when the player falls off a cliff
     public void Kill()
     {
         TakeDamage(CurrentHealth);
@@ -38,7 +38,7 @@ public class Health : MonoBehaviour
 
     void Die()
     {
-        // Spawn the particle effect where we died (Quaternion.identity = no rotation), like in class.
+        // Spawn the particle effect where we died (Quaternion.identity = no rotation)
         if (deathEffectPrefab != null)
             Instantiate(deathEffectPrefab, transform.position, Quaternion.identity);
 

@@ -15,27 +15,27 @@ public class PlayerController : MonoBehaviour
 {
     [Header("Movement")]
     public float moveSpeed = 6f;
-    public float jumpHeight = 1.6f;   // how high the jump goes (in Unity units / metres)
-    public float gravity = -20f;      // stronger than real gravity (-9.81) so jumps feel snappy
+    public float jumpHeight = 1.6f; // how high the jump goes (in Unity units / metres)
+    public float gravity = -20f; // stronger than real gravity (-9.81) so jumps feel snappy
 
     [Header("Falling")]
-    public float fallDeathY = -10f;   // below this height the player dies
+    public float fallDeathY = -10f; // below this height the player dies
 
     CharacterController controller;
     Health health;
     Camera cam;
-    float verticalVelocity;           // up/down speed, changed by jumping and gravity
+    float verticalVelocity; // up/down speed, changed by jumping and gravity
 
     // Values that arrive from the Input System messages:
-    Vector2 moveInput;                // WASD as a 2D vector: x = A/D, y = W/S
-    bool jumpPressed;                 // true for one frame after SPACE is pressed
-    Vector2 mouseScreenPos;           // mouse position on the screen (pixels)
+    Vector2 moveInput; // WASD as a 2D vector: x = A/D, y = W/S
+    bool jumpPressed; // true for one frame after SPACE is pressed
+    Vector2 mouseScreenPos; // mouse position on the screen (pixels)
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
         health = GetComponent<Health>();
-        cam = Camera.main;            // the camera tagged "MainCamera"
+        cam = Camera.main; // the camera tagged "MainCamera"
     }
 
     // ---------- Input System messages (called by Player Input) ----------
@@ -84,7 +84,7 @@ public class PlayerController : MonoBehaviour
         // We can only jump when standing on something (no jumping in mid-air).
         if (controller.isGrounded && jumpPressed)
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity); // physics formula: v = sqrt(2 * g * h)
-        jumpPressed = false; // use the key press once, then forget it
+        jumpPressed = false; // use the key press once, then forget it; one press = one jump
 
         verticalVelocity += gravity * Time.deltaTime; // gravity pulls down a bit more every frame
         move.y = verticalVelocity;
@@ -95,17 +95,17 @@ public class PlayerController : MonoBehaviour
 
     void AimAtMouse()
     {
-        // Shoot an invisible ray from the camera through the mouse position...
+        // Shoot an invisible ray from the camera through the mouse position
         Ray ray = cam.ScreenPointToRay(mouseScreenPos);
 
-        // ...and see where it hits a flat, invisible floor at the player's height.
+        // see where it hits a flat, invisible floor at the player's height.
         // (Same idea as in class, where we keep the hit's X and Z but use the player's own Y.)
         Plane playerPlane = new Plane(Vector3.up, transform.position);
 
-        if (playerPlane.Raycast(ray, out float distance))
+        if (playerPlane.Raycast(ray, out float distance)) // finds where the ray crosses that floor
         {
-            Vector3 mousePoint = ray.GetPoint(distance);
-            Vector3 lookDirection = mousePoint - transform.position;
+            Vector3 mousePoint = ray.GetPoint(distance); // gives the exact 3D point under the mouse
+            Vector3 lookDirection = mousePoint - transform.position; // direction FROM A TO B is B − A
             lookDirection.y = 0f; // only turn left/right, never tilt up/down
 
             if (lookDirection.sqrMagnitude > 0.01f) // avoid turning when the mouse is right on the player

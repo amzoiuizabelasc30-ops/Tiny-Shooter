@@ -16,7 +16,7 @@ public class Projectile : MonoBehaviour
     void Start()
     {
         // Destroy(object, delay): removes the bullet after "lifetime" seconds
-        // so missed shots don't stay in the scene forever (extra point!).
+        // so missed shots don't stay in the scene forever
         Destroy(gameObject, lifetime);
     }
 
@@ -42,7 +42,7 @@ public class Projectile : MonoBehaviour
             health.TakeDamage(damage);
         }
 
-        // We hit something solid (a character, a wall, the floor) -> the bullet is gone (extra point!).
+        // We hit something solid (a character, a wall, the floor) -> the bullet is gone
         Destroy(gameObject);
     }
 }
