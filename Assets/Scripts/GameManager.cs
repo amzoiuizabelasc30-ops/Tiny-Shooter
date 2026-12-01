@@ -64,8 +64,8 @@ public class GameManager : MonoBehaviour
 
     void RestartLevel()
     {
-        // Reload the scene we are in right now. Everything goes back to the start,
-        // and the coins collected in THIS level are lost (coinsFromPreviousLevels is kept).
+        // Reload the scene we are in right now.
+        // Everything goes back to the start, and the coins collected in THIS level are lost (coinsFromPreviousLevels is kept).
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
